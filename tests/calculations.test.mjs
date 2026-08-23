@@ -1,0 +1,10 @@
+import test from"node:test";import assert from"node:assert/strict";import{bmi,bmrMifflin,bmrHarris,leanMass,oneRm,movingAverage,goalProgress,trainingVolume,macroTargets,foodNutrients,recipePerServing,trendWeight,adaptiveTdee,dataQuality}from"../lib/calculations.mjs";
+test("BMI",()=>assert.equal(Math.round(bmi(81,180)*10)/10,25));test("Mifflin",()=>assert.equal(bmrMifflin({weightKg:80,heightCm:180,age:30,sex:"male"}),1780));test("body composition",()=>assert.equal(leanMass(80,20),64));test("Epley",()=>assert.equal(oneRm(100,6),120));test("moving average",()=>assert.deepEqual(movingAverage([1,2,3],2),[1,1.5,2.5]));test("goal",()=>assert.equal(goalProgress(90,85,80),50));test("volume",()=>assert.equal(trainingVolume([{weight:100,reps:5},{weight:80,reps:10}]),1300));
+test("Harris revised",()=>assert.ok(bmrHarris({weightKg:80,heightCm:180,age:30,sex:"male"})>1700));
+test("macro calories balance",()=>{const x=macroTargets({calories:2000,weightKg:80});assert.equal(x.protein,144);assert.ok(x.carbs>200)});
+test("raw and cooked foods remain distinct",()=>{const raw=foodNutrients({calories:365},100),cooked=foodNutrients({calories:130},100);assert.equal(raw.calories,365);assert.equal(cooked.calories,130)});
+test("recipe serving",()=>{const x=recipePerServing([{food:{calories:130,protein:2.7,carbs:28,fat:.3},grams:300},{food:{calories:250,protein:26,carbs:0,fat:15},grams:200}],2);assert.equal(x.calories,445)});
+test("trend smoothing",()=>assert.deepEqual(trendWeight([80,82,80],.5),[80,81,80.5]));
+test("adaptive TDEE needs enough data",()=>assert.equal(adaptiveTdee({weights:[80],calories:[2000],completeDays:1}).value,null));
+test("adaptive TDEE calculates after 14 days",()=>{const x=adaptiveTdee({weights:Array.from({length:14},(_,i)=>80-i*.05),calories:Array(14).fill(2000),completeDays:12});assert.ok(x.value>2200);assert.equal(x.confidence,"متوسط")});
+test("data quality capped",()=>assert.equal(dataQuality({weightDays:21,foodCompleteDays:21,weighedFoodDays:21,cookedStateDays:21,bodyFields:12,totalDays:21}),100));

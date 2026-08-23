@@ -1,0 +1,1 @@
+import{mkdir,access,writeFile}from"node:fs/promises";await mkdir("data/uploads",{recursive:true});try{await access(".env.local")}catch{await writeFile(".env.local","VITAFORGE_DATA_DIR=./data\n")};console.log("VitaForge آماده است. اجرا: npm run dev سپس http://localhost:4173");

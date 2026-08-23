@@ -1,0 +1,1 @@
+import{existsSync}from"node:fs";const major=+process.versions.node.split(".")[0];console.log(`Node ${process.version}: ${major>=20?"✓":"نیازمند نسخه ۲۰ یا جدیدتر"}`);console.log(`تنظیمات: ${existsSync(".env.local")?"✓":"npm run setup را اجرا کنید"}`);console.log(`پوشه داده: ${existsSync("data")?"✓":"npm run setup را اجرا کنید"}`);

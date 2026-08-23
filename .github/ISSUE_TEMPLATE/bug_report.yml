@@ -1,0 +1,29 @@
+name: گزارش خطا
+description: یک رفتار نادرست یا مشکل قابل‌تکرار را گزارش کنید
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: لطفاً هیچ دادهٔ سلامت واقعی، کلید یا فایل محرمانه‌ای ضمیمه نکنید.
+  - type: textarea
+    id: description
+    attributes:
+      label: شرح مشکل
+      description: چه اتفاقی افتاد و انتظار داشتید چه اتفاقی بیفتد؟
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: مراحل بازتولید
+      placeholder: "۱. ...\n۲. ...\n۳. ..."
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: محیط اجرا
+      description: سیستم‌عامل، مرورگر و نسخهٔ Node.js
+    validations:
+      required: true
